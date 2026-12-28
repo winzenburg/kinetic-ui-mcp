@@ -66,10 +66,11 @@ export function createHandler(catalog) {
         type: "object",
         properties: {
           group: { type: "string", enum: tokenGroups, description: "Only this group of tokens." },
-          theme: {
+          theme: { type: "string", enum: ["light", "dark"], description: "light or dark (both by default)." },
+          brand: {
             type: "string",
-            description:
-              "light or dark (both by default). Kinetic UI's own light and dark are free; branded themes come with the full system.",
+            enum: (catalog.themes ?? []).map((t) => t.id),
+            description: "One of the brand presets. Gives the values it sets on top of the defaults.",
           },
         },
         additionalProperties: false,
@@ -206,13 +207,31 @@ export function createHandler(catalog) {
       }
       case "get_tokens": {
         const group = str("group");
-        const theme = str("theme").toLowerCase().trim();
-        if (theme && theme !== "light" && theme !== "dark") {
-          const sig = findSignature(theme);
-          if (sig) return upgrade(sig);
+        const themes = catalog.themes ?? [];
+        let theme = str("theme").toLowerCase().trim();
+        let brand = str("brand").toLowerCase().trim();
+        // A preset asked for by its name in either field, for example theme "Trust" or "Calm dark".
+        const named = themes.find((t) => `${theme} ${brand}`.includes(t.id));
+        if (named) {
+          theme = /dark/.test(`${theme} ${brand}`) ? "dark" : /light/.test(`${theme} ${brand}`) ? "light" : "";
+          brand = named.id;
+        }
+        if (theme && theme !== "light" && theme !== "dark")
+          return text(`Ask for theme "light" or "dark", or a brand: ${themes.map((t) => t.id).join(", ")}.`, true);
+        if (brand) {
+          const t = themes.find((x) => x.id === brand);
+          if (!t) return text(`No brand "${brand}". Brands: ${themes.map((x) => x.id).join(", ")}.`, true);
+          const block = (title, vars) =>
+            Object.keys(vars).length ? [title, ...Object.entries(vars).map(([k, v]) => `${k}: ${v}`)].join("\n") : "";
           return text(
-            `This server has Kinetic UI's own light and dark themes. Ask for theme "light" or "dark". ${upgradeLine}`,
-            true,
+            [
+              `${t.name} (${t.feel}). Set data-product="${t.id}" and data-theme="light" or "dark" on <html>. These values override the defaults; everything else keeps Kinetic UI's values.`,
+              block("Both modes:", t.all),
+              theme !== "dark" ? block("Light:", t.light) : "",
+              theme !== "light" ? block("Dark:", t.dark) : "",
+            ]
+              .filter(Boolean)
+              .join("\n\n"),
           );
         }
         const list = catalog.tokens.filter((t) => !group || t.group === group);

@@ -3,7 +3,7 @@
 A free, read-only design system MCP server. It gives your AI coding tool the real components, props, design tokens and usage rules of [Kinetic UI](https://www.kinetic-ui.com), so what it builds matches the system instead of guessing.
 
 - **37 free components** with their imports, props, variants and states
-- **131 design tokens**, each with its light and dark value
+- **131 design tokens**, each with its light and dark value, plus six brand themes (Trust, Momentum, Inspiration, Calm, Rhythm, Care)
 - **21 guides**: the rules for building with Kinetic UI, writing, patterns and AI interaction
 - No account, no API key, nothing to install
 
@@ -49,7 +49,7 @@ Then ask something like "Build a sign-up form with Kinetic UI". Your tool looks 
 | `list_components` | Every component with a one-line summary, optionally by group |
 | `get_component` | One component's import, props, variants, states and docs link |
 | `search` | Components and guides that match a word or phrase |
-| `get_tokens` | CSS variables with light and dark values, by group or theme |
+| `get_tokens` | CSS variables with light and dark values, by group, mode or brand theme |
 | `list_guides` | The guides |
 | `get_guide` | One guide's full text. Start with `rules` |
 
@@ -74,7 +74,7 @@ That writes `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, rule files for Cursor, Windsu
 
 ## The full system
 
-This server covers Kinetic UI's free set, in its own light and dark themes. When your tool asks for something only the full Kinetic UI Signature library has, such as a data table, a date picker, charts or one of the six brand themes, the server says so and links to it.
+This server covers Kinetic UI's free set. When your tool asks for something only the full Kinetic UI Signature library has, such as a data table, a date picker or charts, the server says so and links to it.
 
 Using this at work? I set Kinetic UI up for teams: your brand in the tokens, your components in your code, and this same MCP server running inside your own repo so your components never leave it. [See how it works](https://www.kinetic-ui.com/work-with-ryan).
 

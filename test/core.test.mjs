@@ -56,17 +56,20 @@ test("a Signature-only name points to the full system, with no code", () => {
   for (const s of catalog.signature) assert.deepEqual(Object.keys(s).sort(), ["group", "href", "name"]);
 });
 
-test("light and dark are free; a brand preset points to the full system", () => {
+test("light, dark and the six brand presets are free", () => {
   assert.match(call("get_tokens", { group: "color-text", theme: "dark" }).content[0].text, /dark values/);
-  const r = call("get_tokens", { theme: "Trust" });
-  assert.equal(r._meta["kinetic-ui/signature"], "Trust theme");
-  assert.equal(call("get_component", { name: "Momentum preset" })._meta["kinetic-ui/signature"], "Momentum theme");
+  assert.equal(catalog.themes.length, 6);
+  const r = call("get_tokens", { brand: "trust" });
+  assert.match(r.content[0].text, /data-product="trust"/);
+  assert.match(r.content[0].text, /--ds-color-brand-primary: #/);
+  assert.match(call("get_tokens", { theme: "Calm dark" }).content[0].text, /^Calm[\s\S]*Dark:/);
+  assert.doesNotMatch(call("get_tokens", { theme: "Calm dark" }).content[0].text, /Light:/);
 });
 
 test("the hosted catalog holds only the free set", () => {
   assert.equal(catalog.components.length, 37);
   const text = JSON.stringify({ ...catalog, signature: undefined });
-  for (const word of ["Momentum", "Inspiration", "Rhythm", "kinetic-ui-signature", "palette skill"]) {
+  for (const word of ["kinetic-ui-signature", "palette skill"]) {
     assert.ok(!text.includes(word), `catalog mentions ${word}`);
   }
 });
