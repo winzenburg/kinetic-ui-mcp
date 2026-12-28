@@ -1,0 +1,78 @@
+# Kinetic UI components
+
+> The free Kinetic UI set, for AI coding tools. Use these names and props exactly; don't invent others. Full props, states and usage rules: the MCP server at https://www.kinetic-ui.com/mcp, or each component's docs page.
+
+## Rules
+
+1. Use a Kinetic UI component before building your own. Look it up first (list_components, get_component). Never fall back to shadcn/ui, MUI or a hand-rolled lookalike when Kinetic UI has the component.
+2. Every color, space, radius, shadow, size and duration comes from a token. No hex, rgb or pixel values in components or pages, and no raw palette classes like bg-blue-500.
+3. Use semantic color roles (--ds-semantic-color-*), not palette steps. Brand primary always pairs with brand on-primary. Field borders use border-input; border-default is for dividers and cards.
+4. Light and dark come from data-theme on <html>. Don't write dark: variants or a second set of colors; the roles switch by themselves.
+5. WCAG 2.2 AA is the floor: text 4.5:1, field borders and icons 3:1, touch targets at least 44px, visible focus, and prefers-reduced-motion honored.
+6. One primary button per view. Buttons don't grow or lift on hover.
+7. Labels say what happens ("Save changes", not "Submit"). Follow the writing guide (get_guide writing) for messages, errors and empty states.
+8. If something you need isn't in Kinetic UI, say so and build it from tokens. Don't invent a component name or a prop that the docs don't list.
+
+## Components
+
+- [Accordion](https://www.kinetic-ui.com/docs/?path=/docs/organisms-accordion--docs) (organisms): An accordion stacks sections that open and close in place, so a long page stays short. Each header is a button that shows or hides its panel.
+- [Alert](https://www.kinetic-ui.com/docs/?path=/docs/organisms-alert--docs) (organisms): An alert is a message inside the page about something that just happened or needs a look. It can carry a title, actions and a dismiss button.
+- [AspectRatio](https://www.kinetic-ui.com/docs/?path=/docs/atoms-aspectratio--docs) (ui): Holds an image or video at a fixed width-to-height ratio, so the space is reserved before the media loads and the page doesn't jump.
+- [AssistantScope](https://www.kinetic-ui.com/docs/?path=/docs/chat-assistantscope--docs) (chat): Says up front what an assistant does on its own, what it asks about first, and what it won't do. Put it where people first meet the assistant.
+- [Avatar](https://www.kinetic-ui.com/docs/?path=/docs/molecules-avatar--docs) (molecules): An avatar shows who a person is, with their photo or their initials. It can carry a presence dot and open a profile when clicked.
+- [Badge](https://www.kinetic-ui.com/docs/?path=/docs/molecules-badge--docs) (molecules): A badge is a short label for a status, a count or a category. It can carry a dot or a remove button.
+- [Banner](https://www.kinetic-ui.com/docs/?path=/docs/organisms-banner--docs) (organisms): A banner is a page-level message above the content it is about. It stays until the problem is fixed or the person dismisses it.
+- [Box](https://www.kinetic-ui.com/docs/?path=/story/foundations-box--default) (ui): A plain building block for spacing, background, corners and a border, all from tokens. Use it to group content without writing new CSS.
+- [Button](https://www.kinetic-ui.com/docs/?path=/story/atoms-button--default) (ui): A button triggers an action on this page. Its label says what happens, and it keeps its size in every state.
+- [Card](https://www.kinetic-ui.com/docs/?path=/docs/atoms-card--docs) (ui): Groups related content, like a title, details and actions, on one raised surface. The interactive variant makes the whole card a target.
+- [ChatComposer](https://www.kinetic-ui.com/docs/?path=/docs/chat-chatcomposer--docs) (chat): The message box, with Send that becomes Stop while a reply arrives. Enter sends and Shift+Enter adds a line.
+- [ChatLog](https://www.kinetic-ui.com/docs/?path=/docs/chat-chatlog--docs) (chat): Holds the conversation. It announces each reply once, when it finishes, and scrolls a new message to its start instead of chasing its end.
+- [ChatMessage](https://www.kinetic-ui.com/docs/?path=/docs/chat-chatmessage--docs) (chat): One turn in a conversation: what the person said, a reply, a message from a person who took over, or a short notice. Replies lead with plain language.
+- [Checkbox](https://www.kinetic-ui.com/docs/?path=/docs/atoms-checkbox--docs) (ui): Turns one option on or off, or shows that only some of a group is on. Pair it with a Label.
+- [ClarifyingQuestion](https://www.kinetic-ui.com/docs/?path=/docs/chat-clarifyingquestion--docs) (chat): One question the assistant asks before it acts, with two to four answers, Something else and Skip. Once answered it stays as a record.
+- [Container](https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-container--docs) (ui): Centers page content and caps its width, with side padding that shrinks on small screens.
+- [CtaBand](https://www.kinetic-ui.com/docs/?path=/docs/organisms-ctaband--docs) (organisms): A CTA band is the closing ask at the end of a page or between sections. It repeats the page's main action, so the whole page asks for one thing.
+- [Dialog](https://www.kinetic-ui.com/docs/?path=/docs/organisms-dialog--docs) (organisms): A dialog opens over the page to ask for one decision or a short task. It traps focus until it closes, then returns focus to what opened it.
+- [EmptyState](https://www.kinetic-ui.com/docs/?path=/docs/molecules-emptystate--docs) (molecules): An empty state fills the space where content would be, says why it's empty and offers the next step.
+- [ErrorSummary](https://www.kinetic-ui.com/docs/?path=/docs/molecules-errorsummary--docs) (molecules): An error summary lists every problem at the top of a form after a submit. Each item links to its field and moves focus there.
+- [FormField](https://www.kinetic-ui.com/docs/?path=/docs/molecules-formfield--docs) (molecules): A form field wraps one control with its label, hint and messages, and wires up the ids so screen readers hear them together.
+- [Grid](https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-grid--docs) (ui): Lays children out in columns with a token gap. Column counts drop on small screens so cards and fields stay readable.
+- [IconButton](https://www.kinetic-ui.com/docs/?path=/docs/molecules-iconbutton--docs) (molecules): An icon button runs an action from a single icon, like Close or Edit. It always needs an aria-label, and can show a tooltip or a count.
+- [Input](https://www.kinetic-ui.com/docs/?path=/story/atoms-input--basic) (ui): A one-line text field. Pair it with a Label, and use FormField for help and error text.
+- [Label](https://www.kinetic-ui.com/docs/?path=/docs/atoms-label--docs) (ui): Names a form control. Clicking the label focuses or toggles the control it points to.
+- [PromptSuggestions](https://www.kinetic-ui.com/docs/?path=/docs/chat-promptsuggestions--docs) (chat): Concrete starting tasks before the first message, or a few next steps under a finished reply. A suggestion fills the box or sends right away.
+- [Radio](https://www.kinetic-ui.com/docs/?path=/docs/atoms-radio--docs) (ui): Picks exactly one option from a short list. Each Radio goes inside a radio group root.
+- [RadioGroup](https://www.kinetic-ui.com/docs/?path=/docs/molecules-radiogroup--docs) (molecules): A radio group holds a set of Radio buttons where only one can be chosen. It owns the value, the keyboard model and the layout.
+- [Select](https://www.kinetic-ui.com/docs/?path=/docs/molecules-select--docs) (molecules): A select lets people pick one option from a list that opens below the field. It carries its own label, hint and messages.
+- [Separator](https://www.kinetic-ui.com/docs/?path=/docs/atoms-separator--docs) (ui): A thin line that splits groups of content, across or down.
+- [Skeleton](https://www.kinetic-ui.com/docs/?path=/docs/organisms-skeleton--docs) (organisms): A skeleton holds the place of content on its first load, as soft paper wells the size of what's coming. Refreshing keeps the last view on screen during a reload.
+- [Spinner](https://www.kinetic-ui.com/docs/?path=/docs/atoms-spinner--docs) (ui): A small, quiet ring for work that takes a moment. It announces its label once, politely, unless something nearby already says what is happening.
+- [Switch](https://www.kinetic-ui.com/docs/?path=/docs/atoms-switch--docs) (ui): Turns a setting on or off right away, like a light switch. The change takes effect without a save button.
+- [Tabs](https://www.kinetic-ui.com/docs/?path=/docs/organisms-tabs--docs) (organisms): Tabs switch between views of the same thing in one place, like Overview, Billing and Team. Only one panel shows at a time.
+- [Textarea](https://www.kinetic-ui.com/docs/?path=/docs/atoms-textarea--docs) (ui): A multi-line text field for notes and messages. It grows by drag down, and pairs with a Label and FormField.
+- [Tooltip](https://www.kinetic-ui.com/docs/?path=/story/organisms-tooltip--basic-tooltip) (organisms): A tooltip shows a short label for a control when it's hovered or focused. It names or explains; it never holds anything people must act on.
+- [VisuallyHidden](https://www.kinetic-ui.com/docs/?path=/docs/atoms-visuallyhidden--docs) (ui): Keeps text available to screen readers while hiding it from sight. Used for icon labels and skip links.
+
+## Guides
+
+- Rules for writing UI with Kinetic UI (MCP: get_guide rules)
+- Design tokens (MCP: get_guide tokens)
+- Writing (MCP: get_guide writing)
+- How these patterns work (MCP: get_guide pattern-how-patterns-work)
+- Action hierarchy (MCP: get_guide pattern-action-hierarchy)
+- Confirm or undo (MCP: get_guide pattern-confirm-or-undo)
+- Edge states (MCP: get_guide pattern-edge-states)
+- Empty states (MCP: get_guide pattern-empty-states)
+- Feedback and status (MCP: get_guide pattern-feedback-and-status)
+- Form fields and validation (MCP: get_guide pattern-forms-and-validation)
+- Keyboard first (MCP: get_guide pattern-keyboard-first)
+- Loading and refreshing (MCP: get_guide pattern-loading-and-refreshing)
+- Summary first: progressive disclosure for dense screens (MCP: get_guide pattern-summary-first)
+- Targets and focus (MCP: get_guide pattern-targets-and-focus)
+- AI interaction (MCP: get_guide ai-overview)
+- Show confidence and sources (MCP: get_guide ai-confidence-and-sources)
+- Conversations (MCP: get_guide ai-conversations)
+- Correct and dismiss (MCP: get_guide ai-correct-and-dismiss)
+- Set expectations (MCP: get_guide ai-set-expectations)
+- Show what the AI did (MCP: get_guide ai-show-what-it-did)
+- Start with a selection, not a blank box (MCP: get_guide ai-start-with-a-selection)

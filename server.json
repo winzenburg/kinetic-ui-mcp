@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.kinetic-ui/essentials",
+  "title": "Kinetic UI",
+  "description": "A free, read-only design system MCP server: real components, props, design tokens and usage rules for AI coding tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.kinetic-ui.com/design-system-mcp",
+  "remotes": [{ "type": "streamable-http", "url": "https://www.kinetic-ui.com/mcp" }]
+}

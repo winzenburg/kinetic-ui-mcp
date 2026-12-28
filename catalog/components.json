@@ -1,0 +1,268 @@
+{
+  "name": "Kinetic UI",
+  "scope": "the free Kinetic UI set",
+  "package": "@winzenburg/react",
+  "docs": "https://www.kinetic-ui.com/docs/",
+  "mcp": "https://www.kinetic-ui.com/mcp",
+  "components": [
+    {
+      "name": "Accordion",
+      "category": "organisms",
+      "summary": "An accordion stacks sections that open and close in place, so a long page stays short. Each header is a button that shows or hides its panel.",
+      "import": "import { Accordion } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-accordion--docs"
+    },
+    {
+      "name": "Alert",
+      "category": "organisms",
+      "summary": "An alert is a message inside the page about something that just happened or needs a look. It can carry a title, actions and a dismiss button.",
+      "import": "import { Alert } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-alert--docs"
+    },
+    {
+      "name": "AspectRatio",
+      "category": "ui",
+      "summary": "Holds an image or video at a fixed width-to-height ratio, so the space is reserved before the media loads and the page doesn't jump.",
+      "import": "import { AspectRatio } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-aspectratio--docs"
+    },
+    {
+      "name": "AssistantScope",
+      "category": "chat",
+      "summary": "Says up front what an assistant does on its own, what it asks about first, and what it won't do. Put it where people first meet the assistant.",
+      "import": "import { AssistantScope } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-assistantscope--docs"
+    },
+    {
+      "name": "Avatar",
+      "category": "molecules",
+      "summary": "An avatar shows who a person is, with their photo or their initials. It can carry a presence dot and open a profile when clicked.",
+      "import": "import { Avatar } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-avatar--docs"
+    },
+    {
+      "name": "Badge",
+      "category": "molecules",
+      "summary": "A badge is a short label for a status, a count or a category. It can carry a dot or a remove button.",
+      "import": "import { Badge } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-badge--docs"
+    },
+    {
+      "name": "Banner",
+      "category": "organisms",
+      "summary": "A banner is a page-level message above the content it is about. It stays until the problem is fixed or the person dismisses it.",
+      "import": "import { Banner } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-banner--docs"
+    },
+    {
+      "name": "Box",
+      "category": "ui",
+      "summary": "A plain building block for spacing, background, corners and a border, all from tokens. Use it to group content without writing new CSS.",
+      "import": "import { Box } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/story/foundations-box--default"
+    },
+    {
+      "name": "Button",
+      "category": "ui",
+      "summary": "A button triggers an action on this page. Its label says what happens, and it keeps its size in every state.",
+      "import": "import { Button } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/story/atoms-button--default"
+    },
+    {
+      "name": "Card",
+      "category": "ui",
+      "summary": "Groups related content, like a title, details and actions, on one raised surface. The interactive variant makes the whole card a target.",
+      "import": "import { Card } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-card--docs"
+    },
+    {
+      "name": "ChatComposer",
+      "category": "chat",
+      "summary": "The message box, with Send that becomes Stop while a reply arrives. Enter sends and Shift+Enter adds a line.",
+      "import": "import { ChatComposer } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-chatcomposer--docs"
+    },
+    {
+      "name": "ChatLog",
+      "category": "chat",
+      "summary": "Holds the conversation. It announces each reply once, when it finishes, and scrolls a new message to its start instead of chasing its end.",
+      "import": "import { ChatLog } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-chatlog--docs"
+    },
+    {
+      "name": "ChatMessage",
+      "category": "chat",
+      "summary": "One turn in a conversation: what the person said, a reply, a message from a person who took over, or a short notice. Replies lead with plain language.",
+      "import": "import { ChatMessage } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-chatmessage--docs"
+    },
+    {
+      "name": "Checkbox",
+      "category": "ui",
+      "summary": "Turns one option on or off, or shows that only some of a group is on. Pair it with a Label.",
+      "import": "import { Checkbox } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-checkbox--docs"
+    },
+    {
+      "name": "ClarifyingQuestion",
+      "category": "chat",
+      "summary": "One question the assistant asks before it acts, with two to four answers, Something else and Skip. Once answered it stays as a record.",
+      "import": "import { ClarifyingQuestion } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-clarifyingquestion--docs"
+    },
+    {
+      "name": "Container",
+      "category": "ui",
+      "summary": "Centers page content and caps its width, with side padding that shrinks on small screens.",
+      "import": "import { Container } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-container--docs"
+    },
+    {
+      "name": "CtaBand",
+      "category": "organisms",
+      "summary": "A CTA band is the closing ask at the end of a page or between sections. It repeats the page's main action, so the whole page asks for one thing.",
+      "import": "import { CtaBand } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-ctaband--docs"
+    },
+    {
+      "name": "Dialog",
+      "category": "organisms",
+      "summary": "A dialog opens over the page to ask for one decision or a short task. It traps focus until it closes, then returns focus to what opened it.",
+      "import": "import { Dialog } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-dialog--docs"
+    },
+    {
+      "name": "EmptyState",
+      "category": "molecules",
+      "summary": "An empty state fills the space where content would be, says why it's empty and offers the next step.",
+      "import": "import { EmptyState } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-emptystate--docs"
+    },
+    {
+      "name": "ErrorSummary",
+      "category": "molecules",
+      "summary": "An error summary lists every problem at the top of a form after a submit. Each item links to its field and moves focus there.",
+      "import": "import { ErrorSummary } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-errorsummary--docs"
+    },
+    {
+      "name": "FormField",
+      "category": "molecules",
+      "summary": "A form field wraps one control with its label, hint and messages, and wires up the ids so screen readers hear them together.",
+      "import": "import { FormField } from '@winzenburg/react/components/molecules/FormField';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-formfield--docs"
+    },
+    {
+      "name": "Grid",
+      "category": "ui",
+      "summary": "Lays children out in columns with a token gap. Column counts drop on small screens so cards and fields stay readable.",
+      "import": "import { Grid } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-grid--docs"
+    },
+    {
+      "name": "IconButton",
+      "category": "molecules",
+      "summary": "An icon button runs an action from a single icon, like Close or Edit. It always needs an aria-label, and can show a tooltip or a count.",
+      "import": "import { IconButton } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-iconbutton--docs"
+    },
+    {
+      "name": "Input",
+      "category": "ui",
+      "summary": "A one-line text field. Pair it with a Label, and use FormField for help and error text.",
+      "import": "import { Input } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/story/atoms-input--basic"
+    },
+    {
+      "name": "Label",
+      "category": "ui",
+      "summary": "Names a form control. Clicking the label focuses or toggles the control it points to.",
+      "import": "import { Label } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-label--docs"
+    },
+    {
+      "name": "PromptSuggestions",
+      "category": "chat",
+      "summary": "Concrete starting tasks before the first message, or a few next steps under a finished reply. A suggestion fills the box or sends right away.",
+      "import": "import { PromptSuggestions } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-promptsuggestions--docs"
+    },
+    {
+      "name": "Radio",
+      "category": "ui",
+      "summary": "Picks exactly one option from a short list. Each Radio goes inside a radio group root.",
+      "import": "import { Radio } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-radio--docs"
+    },
+    {
+      "name": "RadioGroup",
+      "category": "molecules",
+      "summary": "A radio group holds a set of Radio buttons where only one can be chosen. It owns the value, the keyboard model and the layout.",
+      "import": "import { RadioGroup } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-radiogroup--docs"
+    },
+    {
+      "name": "Select",
+      "category": "molecules",
+      "summary": "A select lets people pick one option from a list that opens below the field. It carries its own label, hint and messages.",
+      "import": "import { Select } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-select--docs"
+    },
+    {
+      "name": "Separator",
+      "category": "ui",
+      "summary": "A thin line that splits groups of content, across or down.",
+      "import": "import { Separator } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-separator--docs"
+    },
+    {
+      "name": "Skeleton",
+      "category": "organisms",
+      "summary": "A skeleton holds the place of content on its first load, as soft paper wells the size of what's coming. Refreshing keeps the last view on screen during a reload.",
+      "import": "import { Skeleton } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-skeleton--docs"
+    },
+    {
+      "name": "Spinner",
+      "category": "ui",
+      "summary": "A small, quiet ring for work that takes a moment. It announces its label once, politely, unless something nearby already says what is happening.",
+      "import": "import { Spinner } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-spinner--docs"
+    },
+    {
+      "name": "Switch",
+      "category": "ui",
+      "summary": "Turns a setting on or off right away, like a light switch. The change takes effect without a save button.",
+      "import": "import { Switch } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-switch--docs"
+    },
+    {
+      "name": "Tabs",
+      "category": "organisms",
+      "summary": "Tabs switch between views of the same thing in one place, like Overview, Billing and Team. Only one panel shows at a time.",
+      "import": "import { Tabs } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-tabs--docs"
+    },
+    {
+      "name": "Textarea",
+      "category": "ui",
+      "summary": "A multi-line text field for notes and messages. It grows by drag down, and pairs with a Label and FormField.",
+      "import": "import { Textarea } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-textarea--docs"
+    },
+    {
+      "name": "Tooltip",
+      "category": "organisms",
+      "summary": "A tooltip shows a short label for a control when it's hovered or focused. It names or explains; it never holds anything people must act on.",
+      "import": "import { Tooltip } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/story/organisms-tooltip--basic-tooltip"
+    },
+    {
+      "name": "VisuallyHidden",
+      "category": "ui",
+      "summary": "Keeps text available to screen readers while hiding it from sight. Used for icon labels and skip links.",
+      "import": "import { VisuallyHidden } from '@winzenburg/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/atoms-visuallyhidden--docs"
+    }
+  ]
+}
