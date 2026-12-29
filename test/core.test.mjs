@@ -66,6 +66,13 @@ test("light, dark and the six brand presets are free", () => {
   assert.doesNotMatch(call("get_tokens", { theme: "Calm dark" }).content[0].text, /Light:/);
 });
 
+test("a catalog without presets offers no brand field", () => {
+  const local = createHandler({ ...catalog, themes: [] });
+  const tools = local({ jsonrpc: "2.0", id: 1, method: "tools/list" }).result.tools;
+  const props = tools.find((t) => t.name === "get_tokens").inputSchema.properties;
+  assert.equal(props.brand, undefined);
+});
+
 test("the hosted catalog holds only the free set", () => {
   assert.equal(catalog.components.length, 37);
   const text = JSON.stringify({ ...catalog, signature: undefined });

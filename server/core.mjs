@@ -67,11 +67,16 @@ export function createHandler(catalog) {
         properties: {
           group: { type: "string", enum: tokenGroups, description: "Only this group of tokens." },
           theme: { type: "string", enum: ["light", "dark"], description: "light or dark (both by default)." },
-          brand: {
-            type: "string",
-            enum: (catalog.themes ?? []).map((t) => t.id),
-            description: "One of the brand presets. Gives the values it sets on top of the defaults.",
-          },
+          // Only offered when the catalog has presets: an empty enum is invalid JSON Schema.
+          ...((catalog.themes ?? []).length
+            ? {
+                brand: {
+                  type: "string",
+                  enum: catalog.themes.map((t) => t.id),
+                  description: "One of the brand presets. Gives the values it sets on top of the defaults.",
+                },
+              }
+            : {}),
         },
         additionalProperties: false,
       },
