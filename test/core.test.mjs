@@ -31,7 +31,7 @@ test("every tool answers", () => {
   assert.match(call("list_components").content[0].text, /- Button \(ui\)/);
   assert.match(
     call("get_component", { name: "button" }).content[0].text,
-    /import \{ Button \} from '@winzenburg\/react'/,
+    /import \{ Button \} from '@kinetic-ds\/react'/,
   );
   assert.equal(call("get_component", { name: "Flibbertigibbet" }).isError, true);
   assert.match(call("search", { query: "error summary" }).content[0].text, /ErrorSummary/);
@@ -42,7 +42,7 @@ test("every tool answers", () => {
 
 test("imports and props match what the package really offers", () => {
   const byName = Object.fromEntries(catalog.components.map((c) => [c.name, c]));
-  assert.match(byName.FormField.import, /@winzenburg\/react\/components\/molecules\/FormField/);
+  assert.match(byName.FormField.import, /@kinetic-ds\/react\/components\/molecules\/FormField/);
   assert.match(byName.Box.props, /border\?: boolean;/);
   assert.match(byName.Skeleton.props, /animation\?: 'breathe' \| 'wave' \| 'pulse' \| 'none';/);
 });
