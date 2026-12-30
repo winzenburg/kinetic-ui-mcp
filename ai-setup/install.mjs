@@ -6,7 +6,7 @@
  *   node ai-setup/install.mjs <repo> [options]
  *
  * Options:
- *   --package <name>   The UI package the repo imports (default @winzenburg/react).
+ *   --package <name>   The UI package the repo imports (default @kinetic-ds/react).
  *   --docs <url>       Where the component docs live (default https://www.kinetic-ui.com/docs/).
  *   --url <url>        Connect tools to this hosted MCP server (default https://www.kinetic-ui.com/mcp).
  *   --local            Run the free MCP server inside the repo, from .kinetic-ui/, instead of over
@@ -35,7 +35,7 @@ if (!target || !existsSync(target)) {
 }
 
 const local = flag("local");
-const PACKAGE = opt("package", "@winzenburg/react");
+const PACKAGE = opt("package", "@kinetic-ds/react");
 const DOCS = opt("docs", "https://www.kinetic-ui.com/docs/");
 const URL_ = opt("url", "https://www.kinetic-ui.com/mcp");
 const force = flag("force");
