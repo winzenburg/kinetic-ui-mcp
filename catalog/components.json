@@ -111,6 +111,13 @@
       "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-clarifyingquestion--docs"
     },
     {
+      "name": "Command",
+      "category": "organisms",
+      "summary": "A searchable list of commands people run from the keyboard. Typing filters it, arrow keys move the highlight and Enter runs it. It can sit inline or open as a dialog.",
+      "import": "import { Command } from '@kinetic-ds/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-command--docs"
+    },
+    {
       "name": "Container",
       "category": "ui",
       "summary": "Centers page content and caps its width, with side padding that shrinks on small screens.",
@@ -172,6 +179,13 @@
       "summary": "A one-line text field. Pair it with a Label, and use FormField for help and error text.",
       "import": "import { Input } from '@kinetic-ds/react';",
       "docs": "https://www.kinetic-ui.com/docs/?path=/story/atoms-input--basic"
+    },
+    {
+      "name": "Kbd",
+      "category": "molecules",
+      "summary": "A keyboard shortcut hint. People see the keys for their platform, and screen readers hear the words, like Command K.",
+      "import": "import { Kbd } from '@kinetic-ds/react';",
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-kbd--docs"
     },
     {
       "name": "Label",

@@ -8,6 +8,8 @@
   "bin": { "kinetic-ui-mcp": "bin/kinetic-ui-mcp.mjs" },
   "scripts": {
     "start": "node bin/kinetic-ui-mcp.mjs",
+    "check:components": "node scripts/check-component-drift.mjs",
+    "pretest": "npm run check:components",
     "test": "node --test test/core.test.mjs"
   },
   "engines": { "node": ">=18" }

@@ -74,7 +74,7 @@ test("a catalog without presets offers no brand field", () => {
 });
 
 test("the hosted catalog holds only the free set", () => {
-  assert.equal(catalog.components.length, 37);
+  assert.equal(catalog.components.length, 39);
   const text = JSON.stringify({ ...catalog, signature: undefined });
   for (const word of ["kinetic-ui-signature", "palette skill"]) {
     assert.ok(!text.includes(word), `catalog mentions ${word}`);

@@ -2,7 +2,7 @@
 
 A free, read-only design system MCP server. It gives your AI coding tool the real components, props, design tokens and usage rules of [Kinetic UI](https://www.kinetic-ui.com), so what it builds matches the system instead of guessing.
 
-- **37 free components** with their imports, props, variants and states
+- **39 free components** with their imports, props, variants and states
 - **131 design tokens**, each with its light and dark value, plus six brand themes (Trust, Momentum, Inspiration, Calm, Rhythm, Care)
 - **21 guides**: the rules for building with Kinetic UI, writing, patterns and AI interaction
 - No account, no API key, nothing to install
@@ -42,6 +42,15 @@ Windsurf, in `~/.codeium/windsurf/mcp_config.json`:
 
 Then ask something like "Build a sign-up form with Kinetic UI". Your tool looks up FormField, Input and Button before it writes them.
 
+## Install the agent skill
+
+Copy [skills/kinetic-ui-free](skills/kinetic-ui-free/) into your project so your AI coding tool loads it when you work on Kinetic UI screens:
+
+- Cursor: `.cursor/skills/kinetic-ui-free/`, or `.agents/skills/kinetic-ui-free/`
+- Claude Code: `.claude/skills/kinetic-ui-free/`
+
+The skill explains how to connect the hosted MCP server, the order to look things up, and what to check before handing back a screen. It supports React 18 and 19. MIT licensed.
+
 ## Tools
 
 | Tool | What it gives |
@@ -71,6 +80,12 @@ node ai-setup/install.mjs ../your-app --local  # rule files + the server inside 
 ```
 
 That writes `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, rule files for Cursor, Windsurf, Copilot, Replit and Bolt, text for Lovable and v0, and MCP settings for Claude Code, Cursor, VS Code, Gemini CLI and Codex. Existing files are left alone unless you pass `--force`. Node 18 or later, no dependencies.
+
+## Check for component drift
+
+Run `npm test`. It first checks that the MCP catalog, the README, the docs and the agent skill list the same free components as the root exports of the latest published `@kinetic-ds/react`, and fails if they differ. GitHub Actions runs the same tests on pull requests, on pushes to main and once a day.
+
+To run only that check, use `npm run check:components`. To check an unpacked copy of the package without downloading it, run `node scripts/check-component-drift.mjs --package /path/to/unpacked/package`.
 
 ## The full system
 

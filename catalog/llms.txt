@@ -13,7 +13,7 @@
 7. Labels say what happens ("Save changes", not "Submit"). Follow the writing guide (get_guide writing) for messages, errors and empty states.
 8. If something you need isn't in Kinetic UI, say so and build it from tokens. Don't invent a component name or a prop that the docs don't list.
 
-## Components
+## Components (39)
 
 - [Accordion](https://www.kinetic-ui.com/docs/?path=/docs/organisms-accordion--docs) (organisms): An accordion stacks sections that open and close in place, so a long page stays short. Each header is a button that shows or hides its panel.
 - [Alert](https://www.kinetic-ui.com/docs/?path=/docs/organisms-alert--docs) (organisms): An alert is a message inside the page about something that just happened or needs a look. It can carry a title, actions and a dismiss button.
@@ -30,6 +30,7 @@
 - [ChatMessage](https://www.kinetic-ui.com/docs/?path=/docs/chat-chatmessage--docs) (chat): One turn in a conversation: what the person said, a reply, a message from a person who took over, or a short notice. Replies lead with plain language.
 - [Checkbox](https://www.kinetic-ui.com/docs/?path=/docs/atoms-checkbox--docs) (ui): Turns one option on or off, or shows that only some of a group is on. Pair it with a Label.
 - [ClarifyingQuestion](https://www.kinetic-ui.com/docs/?path=/docs/chat-clarifyingquestion--docs) (chat): One question the assistant asks before it acts, with two to four answers, Something else and Skip. Once answered it stays as a record.
+- [Command](https://www.kinetic-ui.com/docs/?path=/docs/organisms-command--docs) (organisms): A searchable list of commands people run from the keyboard. Typing filters it, arrow keys move the highlight and Enter runs it. It can sit inline or open as a dialog.
 - [Container](https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-container--docs) (ui): Centers page content and caps its width, with side padding that shrinks on small screens.
 - [CtaBand](https://www.kinetic-ui.com/docs/?path=/docs/organisms-ctaband--docs) (organisms): A CTA band is the closing ask at the end of a page or between sections. It repeats the page's main action, so the whole page asks for one thing.
 - [Dialog](https://www.kinetic-ui.com/docs/?path=/docs/organisms-dialog--docs) (organisms): A dialog opens over the page to ask for one decision or a short task. It traps focus until it closes, then returns focus to what opened it.
@@ -39,6 +40,7 @@
 - [Grid](https://www.kinetic-ui.com/docs/?path=/docs/foundations-layouts-grid--docs) (ui): Lays children out in columns with a token gap. Column counts drop on small screens so cards and fields stay readable.
 - [IconButton](https://www.kinetic-ui.com/docs/?path=/docs/molecules-iconbutton--docs) (molecules): An icon button runs an action from a single icon, like Close or Edit. It always needs an aria-label, and can show a tooltip or a count.
 - [Input](https://www.kinetic-ui.com/docs/?path=/story/atoms-input--basic) (ui): A one-line text field. Pair it with a Label, and use FormField for help and error text.
+- [Kbd](https://www.kinetic-ui.com/docs/?path=/docs/molecules-kbd--docs) (molecules): A keyboard shortcut hint. People see the keys for their platform, and screen readers hear the words, like Command K.
 - [Label](https://www.kinetic-ui.com/docs/?path=/docs/atoms-label--docs) (ui): Names a form control. Clicking the label focuses or toggles the control it points to.
 - [PromptSuggestions](https://www.kinetic-ui.com/docs/?path=/docs/chat-promptsuggestions--docs) (chat): Concrete starting tasks before the first message, or a few next steps under a finished reply. A suggestion fills the box or sends right away.
 - [Radio](https://www.kinetic-ui.com/docs/?path=/docs/atoms-radio--docs) (ui): Picks exactly one option from a short list. Each Radio goes inside a radio group root.

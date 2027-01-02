@@ -319,6 +319,27 @@
       "docs": "https://www.kinetic-ui.com/docs/?path=/docs/chat-clarifyingquestion--docs"
     },
     {
+      "name": "Command",
+      "category": "organisms",
+      "summary": "A searchable list of commands people run from the keyboard. Typing filters it, arrow keys move the highlight and Enter runs it. It can sit inline or open as a dialog.",
+      "description": "Fast, keyboard-first command palette with fuzzy search. **Research Sources:** - **shadcn/ui + cmdk**: Compound component architecture and filtering - **GitHub**: Keyboard shortcuts (Cmd/Ctrl+K) and command mode - **ARIA APG**: Combobox accessibility pattern - **Primer**: ActionMenu grouping and interaction patterns **Key Features:** - Real-time fuzzy search filtering - Keyboard navigation (↑↓ arrows, Enter to select) - Command grouping with headings - Keyboard shortcut display - Dialog mode (overlay) - Accessible combobox pattern **Keyboard Shortcuts:** - Type to filter commands - ↓/↑: Navigate items - Enter: Select command - Escape: Close (in dialog mode)",
+      "import": "import { Command } from '@kinetic-ds/react';",
+      "props": "export interface CommandProps {\n  /** Command palette content */\n  children: ReactNode;\n  /** Additional CSS class */\n  className?: string;\n  /** Open state (controlled) */\n  open?: boolean;\n  /** Callback when open state changes */\n  onOpenChange?: (open: boolean) => void;\n  /** Filter function for custom search logic */\n  filter?: (value: string, search: string) => number;\n  /** Callback when a command is selected */\n  onSelect?: (value: string) => void;\n  /** Show command as dialog overlay */\n  dialog?: boolean;\n  /** Loading state for async operations */\n  loading?: boolean;\n  /** Enable recent commands tracking */\n  enableRecent?: boolean;\n  /** Maximum recent commands to store */\n  maxRecent?: number;\n}\n\nexport interface CommandInputProps {\n  /** Placeholder text */\n  placeholder?: string;\n  /** Additional CSS class */\n  className?: string;\n  /** Input value (controlled) */\n  value?: string;\n  /** Callback when value changes */\n  onValueChange?: (value: string) => void;\n  /** Disable input */\n  disabled?: boolean;\n}\n\nexport interface CommandListProps {\n  /** List items (CommandGroup, CommandItem) */\n  children: ReactNode;\n  /** Additional CSS class */\n  className?: string;\n}\n\nexport interface CommandEmptyProps {\n  /** Empty state content */\n  children: ReactNode;\n  /** Additional CSS class */\n  className?: string;\n}\n\nexport interface CommandGroupProps {\n  /** Group items */\n  children: ReactNode;\n  /** Group heading text */\n  heading?: string;\n  /** Additional CSS class */\n  className?: string;\n}\n\nexport interface CommandItemProps {\n  /** Item content */\n  children: ReactNode;\n  /** Unique value for filtering and selection */\n  value?: string;\n  /** Additional CSS class */\n  className?: string;\n  /** Disable item */\n  disabled?: boolean;\n  /** Callback when item is selected */\n  onSelect?: (value: string) => void;\n  /** Keywords for search matching */\n  keywords?: string[];\n}\n\nexport interface CommandSeparatorProps {\n  /** Additional CSS class */\n  className?: string;\n}\n\nexport interface CommandShortcutProps {\n  /** Shortcut text (e.g., \"⌘K\") */\n  children: ReactNode;\n  /** Additional CSS class */\n  className?: string;\n}\n\nexport interface CommandDialogProps {\n  /** Command palette content */\n  children: ReactNode;\n  /** Open state */\n  open?: boolean;\n  /** Callback when open state changes */\n  onOpenChange?: (open: boolean) => void;\n}",
+      "states": {
+        "default": "present (<Command> with CommandInput and CommandList) Shown inline here. With dialog it opens the same panel in a Dialog.",
+        "hover": "present (.ds-command__item:hover) The same fill as the keyboard highlight.",
+        "focus-visible": "added (.ds-command__input-wrapper:focus-within) The bottom border of the search row turns the focus color. Options show focus through the highlight, since focus stays in the input.",
+        "pressed": "missing The free Command has no separate pressed style; pressing an option keeps its hover or keyboard highlight.",
+        "selected": "present ([data-selected=true], aria-selected, aria-activedescendant) The highlighted option, moved with arrow keys, Home and End. Enter runs it.",
+        "disabled": "present (CommandItem disabled, CommandInput disabled) Dims the option, skips it with the keyboard and ignores clicks.",
+        "read-only": "n/a The search box only filters; there is no saved value to lock.",
+        "loading": "present (loading on Command) A spinner at the top of the list with the status message Searching commands...",
+        "error": "missing Larger fix: when results come from a server, a way to say the search failed and offer Try again in the list.",
+        "dragged": "n/a Commands are run, not moved."
+      },
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/organisms-command--docs"
+    },
+    {
       "name": "Container",
       "category": "ui",
       "summary": "Centers page content and caps its width, with side padding that shrinks on small screens.",
@@ -504,6 +525,27 @@
         "dragged": "n/a Fields aren't draggable."
       },
       "docs": "https://www.kinetic-ui.com/docs/?path=/story/atoms-input--basic"
+    },
+    {
+      "name": "Kbd",
+      "category": "molecules",
+      "summary": "A keyboard shortcut hint. People see the keys for their platform, and screen readers hear the words, like Command K.",
+      "description": "A keyboard shortcut hint. People see the keys for their platform, and screen readers hear the words, like Command K.",
+      "import": "import { Kbd } from '@kinetic-ds/react';",
+      "props": "export interface KbdProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {\n  /** Written the Kinetic UI way: \"mod+k\", \"shift+?\", \"g d\". Mac shows ⌘ K, Windows shows Ctrl K. */\n  shortcut: string;\n  /** quiet sits inside menus and buttons; key draws a keycap for help pages and tooltips. */\n  variant?: 'quiet' | 'key';\n  /** Force a platform, for docs that show both. Detected after mount otherwise. */\n  platform?: ShortcutPlatform;\n}",
+      "states": {
+        "default": "present (<Kbd shortcut=\"mod+k\">) Quiet text that sits at the end of a menu row or button.",
+        "hover": "n/a A hint is not a control. The row or button it sits in has the hover.",
+        "focus-visible": "n/a It never takes focus. Focus goes to the control it describes.",
+        "pressed": "n/a Nothing to press. The shortcut itself runs through useShortcut.",
+        "selected": "n/a A hint has no selection. The menu item around it can be selected.",
+        "disabled": "n/a Inside a disabled item, the item's own fade covers the hint.",
+        "read-only": "n/a It holds no value.",
+        "loading": "n/a It renders at once from the shortcut string.",
+        "error": "n/a There is nothing to get wrong on screen. Test the shortcut string instead.",
+        "dragged": "n/a Hints are not draggable."
+      },
+      "docs": "https://www.kinetic-ui.com/docs/?path=/docs/molecules-kbd--docs"
     },
     {
       "name": "Label",
